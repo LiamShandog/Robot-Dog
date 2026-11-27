@@ -1,0 +1,19 @@
+<mujoco model="robot-dog">
+    <worldbody>
+
+    <!--placeholder values-->
+        <body name="torso" pos="0 0 0.5">
+            <!--torso-->
+            <freejoint name ="root"/>
+
+            <geom name="torso_geom" type="box"
+                size="0.2 0.15 0.1"
+                mass="1"
+                rgb="0.8 0.8 0.8 1"/>
+            
+            <!--legs-->
+        </body>
+    </worldbody>
+</mujoco>
+
+            
