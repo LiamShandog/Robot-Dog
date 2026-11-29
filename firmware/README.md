@@ -1,6 +1,6 @@
 # C · Driver and FOC firmware
 
-**Deliverable:** v1 on an off-the-shelf driver, v2 on my own PCB and STM32 firmware
+**Deliverable:** v1: my own FOC firmware on the ST B-G431B-ESC1; v2: my own PCB running the same STM32 firmware
 
 **Done when:** Closed-loop torque control; current loop at >=10 kHz measured on a scope; v2 matches v1
 

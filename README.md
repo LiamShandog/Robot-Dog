@@ -40,7 +40,7 @@ A robot that walks well on flat ground, with every layer from motor to policy bu
 
 **In scope**
 - 8 custom quasi-direct-drive actuators (hip flexion + knee per leg): bought BLDC motor, my own transmission (planetary or timing belt, TBD), output encoder, my own housing
-- Motor driver: off-the-shelf first (v1), then my own PCB and FOC firmware (v2)
+- Motor driver: my own FOC firmware on an off-the-shelf board first (v1, ST B-G431B-ESC1), then my own PCB running that firmware (v2)
 - CAN bus protocol and a real-time joint control loop
 - Legs, body, battery and power distribution, onboard computer, IMU, hardware e-stop
 - Simulation model with a measured actuator model
@@ -84,7 +84,7 @@ These are starting estimates, not specs. Each one gets validated in simulation b
 |---|---|---|---|---|
 | A | Simulation model | URDF/MJCF with joint limits, masses, inertias | Robot stands and walks in sim with PD control | `sim/` |
 | B | Actuator mechanical design | One actuator: motor, planetary gearbox, encoder, housing | Runs 1 hour under load with no slip or overheating | `hardware/actuator/` |
-| C | Driver and FOC firmware | v1 on an off-the-shelf driver, v2 on my own PCB and firmware | Closed-loop torque control; v2 matches v1 | `firmware/`, `hardware/driver-pcb/` |
+| C | Driver and FOC firmware | v1: my FOC firmware on the B-G431B-ESC1; v2: my own PCB running the same firmware | Closed-loop torque control; v2 matches v1 | `firmware/`, `hardware/driver-pcb/` |
 | D | CAN bus and control loop | Bus protocol, command/state messages, 1 kHz loop | 4 actuators on one bus at 1 kHz with no dropped frames | `control/` |
 | E | Actuator characterization and system ID | Torque constant, friction, inertia, bandwidth, thermal limits as plots | Fitted model reproduces measured step responses | `sysid/` |
 | F | Single-leg test rig | 2-actuator leg on a vertical boom | Tracks stance and swing trajectory; sim matches within tolerance | `hardware/leg-rig/` |
@@ -120,13 +120,17 @@ Each phase lists what gets built and what gets documented. The documentation col
 - [ ] Run an existing open quadruped (Unitree-style URDF) walking with a pretrained or example policy, to learn the pipeline
 - [ ] Read the Mini Cheetah actuator paper and the moteus / Open Dynamic Robot Initiative designs
 - [ ] Rough-size the actuator from the simulated peak torque and speed of the ~2.5-3 kg 8-DOF robot
-- [ ] Choose a BLDC motor and order: one motor, one off-the-shelf FOC driver, an encoder, a bench supply, a debug probe
-- [ ] Get that motor spinning in position and torque control
+- [ ] Bring-up kit: Cobra CM-4510 motor (have, for v1 and the leg rig only, see [0003](docs/decisions/0003-gear-ratio-and-sizing.md)), B-G431B-ESC1 driver (built-in ST-Link, so no separate debug probe yet), 30 V / 10 A bench supply, multimeter, logic analyzer. Still to get: an output encoder (e.g. AS5047P)
+- [ ] Read the B-G431B-ESC1 user manual (UM2516): voltage and current ratings, encoder and CAN pins
+- [ ] First spin of a Cobra on the B-G431B-ESC1 at a low bench-supply current limit, using ST's Motor Control SDK, to confirm the hardware works
+- [ ] Get that motor spinning in position and torque control with my own FOC firmware on the B-G431B-ESC1
+- [ ] Choose the motor for the final build (0001); the Cobra is ruled out for the full robot on mass
 
 **Document**
 - [ ] `docs/decisions/0001-motor-selection.md`: candidates compared, sizing math, why this one
 - [ ] `docs/decisions/0002-sim-stack.md`: Isaac Lab vs MuJoCo/MJX, GPU situation
 - [ ] `docs/reading-notes.md`: one paragraph per paper or reference design, what I'm borrowing
+- [ ] `docs/decisions/0006-v1-driver.md`: B-G431B-ESC1 vs moteus/ODrive vs others, and its current limit vs the actuator's needs
 - [ ] `docs/bom.md` started, with real prices for what I ordered
 - [ ] Sizing script and its output plot in `sim/sizing/`
 - [ ] First log entry and first short video (motor spinning)
@@ -137,8 +141,8 @@ Sub-projects: **B**, **C** (v1), **E** (start), **A** (in parallel)
 
 **Build**
 - [ ] CAD the actuator: motor mount, single-stage planetary, output bearing, encoder mount, housing
-- [ ] Print or machine it, assemble, measure backlash
-- [ ] Bring up FOC torque control on the off-the-shelf driver
+- [ ] Print it (PETG, ASA and PAHT-CF available; material choice recorded in 0004) or machine it, assemble, measure backlash
+- [ ] Bring up FOC torque control with my own firmware on the B-G431B-ESC1, with the output encoder
 - [ ] Build a test stand: fixed actuator, lever arm or load cell
 - [ ] Measure torque constant, friction, reflected inertia, torque bandwidth, thermal rise
 - [ ] 1-hour run under load
@@ -158,7 +162,8 @@ Sub-projects: **B**, **C** (v1), **E** (start), **A** (in parallel)
 Sub-projects: **D**, **F**, **E** (model fit), **J**, **A/H** (in parallel)
 
 **Build**
-- [ ] Build 1 more actuator (2 total)
+- [ ] Build 1 more actuator (2 total), and get a second driver for it (a second B-G431B-ESC1, or an early v2 board)
+- [ ] CAN-FD transceivers for each node, plus 120 Ω bus termination
 - [ ] CAN protocol: command and state message definitions, IDs, rates
 - [ ] 1 kHz joint control loop on the host; measure loop jitter and dropped frames
 - [ ] Leg CAD and build; vertical boom rig
@@ -380,11 +385,13 @@ Robot-Dog/
 ## Tools and stack
 
 - **CAD:** Onshape or Fusion 360 · **PCB:** KiCad
-- **Firmware:** C/C++ on STM32 (Rust optional). References: moteus, ODrive, SimpleFOC
+- **Firmware:** C/C++ on STM32 (Rust optional); v1 targets the STM32G431 on the B-G431B-ESC1. References: moteus, ODrive, SimpleFOC
 - **Sim and training:** Isaac Lab or MuJoCo with legged_gym and rsl_rl, PPO. Isaac Lab needs an NVIDIA RTX-class GPU; otherwise rent a cloud GPU or use MuJoCo MJX
 - **Workflow:** Git from day one, CSV or MCAP logs, plots in Python
 
-**Equipment:** bench supply with current limit, oscilloscope or logic analyzer, 3D printer access, soldering station, hardware e-stop, fire-safe LiPo bag.
+**Equipment (on hand or arriving as gifts):** 30 V / 10 A bench supply with current limit, 8-channel logic analyzer, auto-ranging multimeter, T12 soldering station and silicone mat, digital calipers, Bambu Lab P1S with AMS.
+
+**Equipment still needed:** hardware e-stop and fire-safe LiPo bag (before the leg moves under power), load cell for the actuator test stand, standalone ST-Link (for the v2 PCB). Optional: an oscilloscope for analog signals (current sense, phase voltages).
 
 ## Budget
 
@@ -393,12 +400,12 @@ Approximate planning figures, not quotes. Real prices go in `docs/bom.md` as par
 | Item | Estimate (USD) | Actual |
 |---|---|---|
 | 8 BLDC motors (+1-2 spares) + transmission parts + encoders | Motors under $1,000 CAD total; rest TBD after motor choice (0001) | |
-| Off-the-shelf drivers for v1 (2-3) | 150-300 | |
+| Off-the-shelf drivers for v1: 1 B-G431B-ESC1 now, a second before Phase 2 | TBD | |
 | Custom driver PCBs (fab and parts, a few revisions) | 200-500 | |
 | Frame, printing material, fasteners | 150-300 | |
 | Battery, charger, power distribution, e-stop | 150-300 | |
 | Onboard computer (Pi 5 or Jetson-class) + IMU | 150-400 | |
-| Test rig: boom, harness, load cell, bench supply | 100-300 | |
+| Test rig: boom, harness, load cell (bench supply on hand) | 100-300 | |
 | **Total** | **~2,000-3,500** | |
 
 ## Risks and cut lines
@@ -407,6 +414,7 @@ The biggest risk is scope: 8 custom actuators plus a custom PCB plus RL is a lot
 
 | Risk | Cut line or fallback |
 |---|---|
+| B-G431B-ESC1 can't supply the actuator's full current for G1 tests | Characterize up to the board's limit and state it in the test record; for full-current tests, use a moteus or ODrive-class driver or move to the v2 PCB |
 | Custom driver PCB takes too long or fails | Stay on an off-the-shelf driver (moteus or ODrive class) for all 8 joints. Keep the custom PCB as a side project on one actuator |
 | Actuators too weak, hot or backlashy | Re-size in sim, change the gear ratio, or buy commercial actuators for the knees only |
 | Policy works in sim, falls on the robot | Improve the actuator model from system ID, widen domain randomization, add latency and noise modeling. Fall back to a PD-based stand and trot gait |
