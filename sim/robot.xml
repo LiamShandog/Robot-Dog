@@ -1,8 +1,6 @@
 <mujoco model="robot-dog">
     <worldbody>
-
-    <!--placeholder values-->
-        <body name="torso" pos="0 0 0.25">
+        <body name="torso" pos="0 0 0.345">
             <!--torso-->
             <freejoint name ="root"/>
 
@@ -13,18 +11,100 @@
             
             <!--legs-->
             <!--Front-left leg-->
-            <body name="FL_thigh" pos="0.1 0.75 0">
+            <body name="FL_thigh" pos="0.125 0.075 0">
             <joint name="FL_hip" type="hinge"
                 axis="0 1 0"
                 range="-1.5 1.5"/>
             <geom name="FL_thigh_geom" type="capsule"
                 fromto="0 0 0  0 0 -0.15"
-                size="0.05"
+                size="0.015"
                 mass="0.1"
                 rgba="0.3 0.5 0.8 1"/>
             
-            <!--FL shank-->
-            <body name="FL_shank" pos
+                <!--FL shank-->
+                <body name="FL_shank" pos="0 0 -0.15">
+                <joint name="FL_knee" type="hinge"
+                    axis="0 1 0"
+                    range="-2.6 0"/>
+                <geom name="FL_shank_geom" type="capsule"
+                    fromto="0 0 0 0 0 -0.15"
+                    size="0.015"
+                    mass="0.1"
+                    rgba="0.251 0.084 0.043 1"/>
+                </body>
+            </body>
+
+            <!--Front-right leg-->
+            <body name="FR_thigh" pos="0.125 -0.075 0">
+            <joint name="FR_hip" type="hinge"
+                axis="0 1 0"
+                range="-1.5 1.5"/>
+            <geom name="FR_thigh_geom" type="capsule"
+                fromto="0 0 0  0 0 -0.15"
+                size="0.015"
+                mass="0.1"
+                rgba="0.3 0.5 0.8 1"/>
+            
+                <!--FR shank-->
+                <body name="FR_shank" pos="0 0 -0.15">
+                <joint name="FR_knee" type="hinge"
+                    axis="0 1 0"
+                    range="-2.6 0"/>
+                <geom name="FR_shank_geom" type="capsule"
+                    fromto="0 0 0 0 0 -0.15"
+                    size="0.015"
+                    mass="0.1"
+                    rgba="0.251 0.084 0.043 1"/>
+                </body>
+            </body>
+
+            <!--Back-left leg-->
+            <body name="BL_thigh" pos="-0.125 0.075 0">
+            <joint name="BL_hip" type="hinge"
+                axis="0 1 0"
+                range="-1.5 1.5"/>
+            <geom name="BL_thigh_geom" type="capsule"
+                fromto="0 0 0  0 0 -0.15"
+                size="0.015"
+                mass="0.1"
+                rgba="0.3 0.5 0.8 1"/>
+            
+                <!--BL shank-->
+                <body name="BL_shank" pos="0 0 -0.15">
+                <joint name="BL_knee" type="hinge"
+                    axis="0 1 0"
+                    range="-2.6 0"/>
+                <geom name="BL_shank_geom" type="capsule"
+                    fromto="0 0 0 0 0 -0.15"
+                    size="0.015"
+                    mass="0.1"
+                    rgba="0.251 0.084 0.043 1"/>
+                </body>
+            </body>
+
+            <!--Back-right leg-->
+            <body name="BR_thigh" pos="-0.125 -0.075 0">
+            <joint name="BR_hip" type="hinge"
+                axis="0 1 0"
+                range="-1.5 1.5"/>
+            <geom name="BR_thigh_geom" type="capsule"
+                fromto="0 0 0  0 0 -0.15"
+                size="0.015"
+                mass="0.1"
+                rgba="0.3 0.5 0.8 1"/>
+            
+                <!--BR shank-->
+                <body name="BR_shank" pos="0 0 -0.15">
+                <joint name="BR_knee" type="hinge"
+                    axis="0 1 0"
+                    range="-2.6 0"/>
+                <geom name="BR_shank_geom" type="capsule"
+                    fromto="0 0 0 0 0 -0.15"
+                    size="0.015"
+                    mass="0.1"
+                    rgba="0.251 0.084 0.043 1"/>
+                </body>
+            </body>
 
         </body>
     </worldbody>

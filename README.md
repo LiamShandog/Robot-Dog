@@ -128,7 +128,7 @@ Each phase lists what gets built and what gets documented. The documentation col
 
 **Document**
 - [ ] `docs/decisions/0001-motor-selection.md`: candidates compared, sizing math, why this one
-- [ ] `docs/decisions/0002-sim-stack.md`: Isaac Lab vs MuJoCo/MJX, GPU situation
+- [x] `docs/decisions/0002-sim-stack.md`: Isaac Lab vs MuJoCo/MJX, GPU situation
 - [ ] `docs/reading-notes.md`: one paragraph per paper or reference design, what I'm borrowing
 - [ ] `docs/decisions/0006-v1-driver.md`: B-G431B-ESC1 vs moteus/ODrive vs others, and its current limit vs the actuator's needs
 - [ ] `docs/bom.md` started, with real prices for what I ordered
@@ -154,7 +154,7 @@ Sub-projects: **B**, **C** (v1), **E** (start), **A** (in parallel)
 - [ ] Test record for each characterization test, with raw data in `data/` and the plotting script
 - [ ] Plots: torque vs current (Kt fit), friction vs speed, step response, bandwidth (Bode), temperature vs time
 - [ ] Backlash measurement and method
-- [ ] `docs/decisions/0003-gear-ratio.md`: validated gear ratio and torque numbers, update the design targets table
+- [ ] [`docs/decisions/0003-gear-ratio-and-sizing.md`](docs/decisions/0003-gear-ratio-and-sizing.md): validated gear ratio and torque numbers, update the design targets table
 - [ ] Gate review G1 + milestone video
 
 ### Phase 2 · Single leg → **G2 (go/no-go)**

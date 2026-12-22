@@ -6,7 +6,7 @@
 
 **Gate:** Feeds H (training) and the sizing of B. Sizing scripts go in `sizing/`.
 
-Status: In progress — robot split into `robot.xml` (included by `scene.xml`); torso written, front-left leg in progress
+Status: In progress — torso and four 2-joint legs (FL, FR, BL, BR) in `robot.xml`, model loads; no actuators yet, so it does not stand
 
 ## Running the sim
 
