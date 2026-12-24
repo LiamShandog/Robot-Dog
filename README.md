@@ -360,6 +360,7 @@ Robot-Dog/
 │   ├── tests/              test records
 │   ├── decisions/          decision records
 │   ├── gates/              gate reviews
+│   ├── images/             photos and screenshots linked from logs and records
 │   ├── bom.md
 │   ├── reading-notes.md
 │   ├── updates.md          links to public updates

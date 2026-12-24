@@ -6,7 +6,7 @@
 
 **Gate:** Feeds H (training) and the sizing of B. Sizing scripts go in `sizing/`.
 
-Status: In progress — torso and four 2-joint legs (FL, FR, BL, BR) in `robot.xml`, model loads; no actuators yet, so it does not stand
+Status: In progress — robot stands in sim on 8 position actuators (`stand` keyframe, bent knees); masses and hip positions are placeholders
 
 ## Running the sim
 
