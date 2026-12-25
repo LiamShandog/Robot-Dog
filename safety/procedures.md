@@ -14,6 +14,7 @@ Smoke, smell, heat, odd noise or unexpected motion: **supply output off first**,
 - [ ] Supply output button within reach
 - [ ] Voltage and current limit set and checked **before** connecting the board
 - [ ] Wiring changed only with supply output off
+- [ ] USB connected and supply output off: **disconnect the supply leads from the board**. UM2516 warns that some supplies can overheat it otherwise
 
 ## First power-up (new board, wiring change or repair), no motor
 
