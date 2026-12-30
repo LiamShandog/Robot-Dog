@@ -122,7 +122,7 @@ Each phase lists what gets built and what gets documented. The documentation col
 - [ ] Rough-size the actuator from the simulated peak torque and speed of the ~2.5-3 kg 8-DOF robot
 - [ ] Bring-up kit: Cobra CM-4510 motor (have, for v1 and the leg rig only, see [0003](docs/decisions/0003-gear-ratio-and-sizing.md)), B-G431B-ESC1 driver (built-in ST-Link, so no separate debug probe yet), 30 V / 10 A bench supply, multimeter, logic analyzer. Still to get: an output encoder (e.g. AS5047P)
 - [ ] Read the B-G431B-ESC1 user manual (UM2516): voltage and current ratings, encoder and CAN pins
-- [ ] First spin of a Cobra on the B-G431B-ESC1 at a low bench-supply current limit, using ST's Motor Control SDK, to confirm the hardware works
+- [x] First spin of a Cobra on the B-G431B-ESC1 at a low bench-supply current limit, using ST's Motor Control SDK, to confirm the hardware works ([test record](docs/tests/2026-12-30-cobra-motor-profile.md); board is damaged, see [first power-up](docs/tests/2026-12-29-esc1-first-power.md))
 - [ ] Get that motor spinning in position and torque control with my own FOC firmware on the B-G431B-ESC1
 - [ ] Choose the motor for the final build (0001); the Cobra is ruled out for the full robot on mass
 
